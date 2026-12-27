@@ -1,0 +1,29 @@
+# Secrets & credentials — never commit
+.env
+.env.*
+*.env
+*.key
+*.pem
+*.p12
+*.pfx
+secrets/
+keys/
+credentials/
+*token*
+*secret*
+*apikey*
+*api_key*
+
+# Local runtime output
+last-probe.json
+*.log
+logs/
+
+# Tooling
+node_modules/
+__pycache__/
+.DS_Store
+Thumbs.db
+
+# Local convenience copies that may still carry defaults
+local/

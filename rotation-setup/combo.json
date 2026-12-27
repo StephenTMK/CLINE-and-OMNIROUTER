@@ -1,0 +1,36 @@
+{
+  "name": "or-free-quality-rotation",
+  "description": "Permanently $0 OpenRouter :free rotation, wide panel (14 chat-capable free models) so 429 waves rarely dead-end the cascade. Round-robin, in-request failover, error-text validation (credit/quota answers fail over automatically). Pollinations frontier slot reserved for when Quest Pollen is credited again.",
+  "strategy": "round-robin",
+  "models": [
+    { "model": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free", "label": "nemotron-3-ultra:free (frontier, 1M ctx)" },
+    { "model": "openrouter/nvidia/nemotron-3-super-120b-a12b:free", "label": "nemotron-3-super:free (reasoning)" },
+    { "model": "openrouter/nvidia/nemotron-3.5-lightning:free", "label": "nemotron-3.5-lightning:free (fast)" },
+    { "model": "openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free", "label": "nemotron-3-nano-omni:free (reasoning)" },
+    { "model": "openrouter/google/gemma-4-31b-it:free", "label": "gemma-4-31b:free" },
+    { "model": "openrouter/google/gemma-4-26b-a4b-it:free", "label": "gemma-4-26b:free (fast MoE)" },
+    { "model": "openrouter/cohere/north-mini-code:free", "label": "north-mini-code:free (code-tuned)" },
+    { "model": "openrouter/recursive/flint-v1.0:free", "label": "flint-v1:free" },
+    { "model": "openrouter/poolside/laguna-s-2.1:free", "label": "laguna-s-2.1:free" },
+    { "model": "openrouter/poolside/laguna-xs-2.1:free", "label": "laguna-xs-2.1:free" },
+    { "model": "openrouter/dots-studio/dots-3-note-preview:free", "label": "dots-3-note:free" },
+    { "model": "openrouter/liquid/lfm-2.5-2.6b:free", "label": "lfm-2.5-2.6b:free (tiny, fast)" },
+    { "model": "openrouter/xingchen-agi/xing4.0-29b-a4b:free", "label": "xing4.0:free (tool-calling anchor)" },
+    { "model": "openrouter/nvidia/nemotron-3.5-super-vl:free", "label": "nemotron-3.5-super-vl:free (vision)" }
+  ],
+  "config": {
+    "stickyRoundRobinLimit": 1,
+    "disableSessionStickiness": true,
+    "failoverBeforeRetry": true,
+    "fallbackDelayMs": 1000,
+    "responseValidation": {
+      "forbiddenSubstrings": [
+        "have enough credits",
+        "not enough credits",
+        "top up or complete a quest",
+        "insufficient credits",
+        "Insufficient quota"
+      ]
+    }
+  }
+}
